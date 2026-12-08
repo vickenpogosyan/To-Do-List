@@ -7,6 +7,7 @@ function addTask() {
         input.focus();
         return;
     }
+
     const newTask = document.createElement("li");
     const taskText = document.createElement("span");    // for edit function   
     taskText.textContent = input.value.trim();
@@ -35,30 +36,13 @@ function addTask() {
     saveList();
 }
 
-input.addEventListener("keydown", function (event) {
-    if (event.key === "Enter") {
-        addTask();
-    }
-});
-
-list.addEventListener("click", function (event) {
-    const task = event.target.closest("li");
-    
-    if (event.target.className === "edit-button") {
-        const taskText = task.querySelector("span");
-        editTask(taskText);
-    }
-    if (event.target.className === "done-button") {
-        doneTask(task);
-    }
-});
-
 function editTask(taskText) {
     const editedText = prompt("Edit your task:", taskText.textContent);
 
     if (editedText === null || editedText.trim() === "") {
         return;
     }
+
     taskText.textContent = editedText.trim();
 
     saveList();
@@ -77,5 +61,24 @@ function saveList() {
 function loadList() {
     list.innerHTML = localStorage.getItem("savedList") || "";
 }
+
+input.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+        addTask();
+    }
+});
+
+list.addEventListener("click", function (event) {
+    const task = event.target.closest("li");
+
+    if (event.target.className === "edit-button") {
+        const taskText = task.querySelector("span");
+        editTask(taskText);
+    }
+    
+    if (event.target.className === "done-button") {
+        doneTask(task);
+    }
+});
 
 loadList();
